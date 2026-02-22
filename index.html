@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Task Manager</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar-custom">
+        <div class="navbar-left">
+            <div class="logo">
+                <i class="bi bi-kanban-fill logo-icon"></i>
+                <h2>Kanban</h2>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <button id="openModalBtn" class="add-btn">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== BOARD ===== -->
+    <div class="board">
+
+        <!-- To Do -->
+        <div class="column">
+            <div class="column-header">
+                <h3>To Do</h3>
+                <span class="count" id="todoCount">0 tasks</span>
+            </div>
+
+            <div class="tasks" id="todoTasks">
+                <!-- Tasks will be injected by TypeScript -->
+            </div>
+        </div>
+
+        <!-- In Progress -->
+        <div class="column">
+            <div class="column-header">
+                <h3>In Progress</h3>
+                <span class="count" id="progressCount">0 tasks</span>
+            </div>
+
+            <div class="tasks" id="progressTasks"></div>
+        </div>
+
+        <!-- Completed -->
+        <div class="column">
+            <div class="column-header">
+                <h3>Completed</h3>
+                <span class="count" id="doneCount">0 tasks</span>
+            </div>
+
+            <div class="tasks" id="doneTasks"></div>
+        </div>
+
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header-custom">
+                <h2>Create New Task</h2>
+                <button id="closeModalBtn" class="close-btn" type="button">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+
+                <!-- Task Title -->
+                <label for="title" class="form-label">
+                    <i class="bi bi-type-h"></i>
+                    Task Title <span class="required">*</span>
+                </label>
+                <input id="title" type="text" maxlength="100" placeholder="What needs to be done?" class="form-input" />
+
+                <div class="form-row">
+
+                    <!-- Priority -->
+                    <div class="form-group">
+                        <label for="priority" class="form-label">
+                            <i class="bi bi-flag"></i>
+                            Priority
+                        </label>
+                        <select id="priority" class="form-input">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <!-- Due Date -->
+                    <div class="form-group">
+                        <label for="dueDate" class="form-label">
+                            <i class="bi bi-calendar3"></i>
+                            Due Date
+                        </label>
+                        <input id="dueDate" type="date" class="form-input" />
+                    </div>
+
+                </div>
+
+                <!-- Description -->
+                <label for="description" class="form-label">
+                    <i class="bi bi-text-paragraph"></i>
+                    Description
+                </label>
+                <textarea id="description" rows="4" maxlength="500" placeholder="Add more details about this task..."
+                    class="form-input"></textarea>
+
+                <div class="char-counter">
+                    <span id="charCount">0</span>/500
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer-custom">
+                <button id="cancelBtn" class="cancel-btn" type="button">
+                    Cancel
+                </button>
+
+                <button id="addTaskBtn" class="add-btn-modal" type="button">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Task
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS  -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Compiled TypeScript -->
+    <script src="dist/main.js"></script>
+</body>
+
+</html>
